@@ -33,6 +33,19 @@ async def handle_link(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "کیفیت را انتخاب کن ⬇️",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
+    MAX_SIZE_MB = 40  # حداکثر مجاز
+
+file_size = os.path.getsize(file_path) / (1024 * 1024)
+
+if file_size > MAX_SIZE_MB:
+    os.remove(file_path)
+    await query.message.reply_text(
+        f"❌ حجم ویدیو {int(file_size)}MB است\n"
+        f"حداکثر حجم مجاز {MAX_SIZE_MB}MB می‌باشد.\n\n"
+        "🎧 پیشنهاد: MP3 یا ویدیوی کوتاه‌تر دانلود کن"
+    )
+    return
+
 
 async def download(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
