@@ -4,10 +4,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
 
 # ========= تضمینی گرفتن توکن =========
-TOKEN = os.getenv("8489847079:AAG2Eey-1ebdBWfB6LJRMaVlfs7RmuaRzRk")
-if not TOKEN:
-    raise Exception("❌ توکن تلگرام پیدا نشد! در Render Environment Variables آن را با کلید BOT_TOKEN قرار بده.")
-
+TOKEN = ("8489847079:AAG2Eey-1ebdBWfB6LJRMaVlfs7RmuaRzRk")
 DOWNLOAD_DIR = "downloads"
 os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
